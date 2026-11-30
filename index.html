@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic and research portfolio of Atif Abrar Biswas.">
+  <meta name="description" content="Academic, research and professional portfolio of Atif Abrar Biswas.">
   <meta name="author" content="Atif Abrar Biswas">
+  <meta name="theme-color" content="#ffffff">
   <title>Atif Abrar Biswas | Academic Portfolio</title>
 
   <style>
@@ -20,7 +21,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
     body {
       margin: 0;
       background: var(--white);
@@ -32,8 +33,9 @@
     img { max-width: 100%; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    button { font: inherit; }
 
-    /* TOP NAVIGATION */
+    /* ---------------- HEADER / NAVIGATION ---------------- */
     .site-header {
       position: sticky;
       top: 0;
@@ -62,20 +64,29 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .brand img {
+    .brand:hover { text-decoration: none; }
+    .brand-avatar {
       width: 48px;
       height: 48px;
+      flex: 0 0 48px;
+      position: relative;
+      overflow: hidden;
       border-radius: 10px;
       border: 1px solid var(--line);
-      object-fit: cover;
       background: #eef1f4;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-size: 14px;
     }
+    .brand-avatar img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-initials { position: relative; z-index: 0; }
     .nav-links {
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: clamp(12px, 2vw, 27px);
+      gap: clamp(12px, 1.8vw, 25px);
       padding: 0;
       margin: 0;
     }
@@ -91,13 +102,13 @@
       border: 1px solid var(--line);
       background: white;
       border-radius: 6px;
-      padding: 7px 11px;
+      padding: 6px 11px;
       color: var(--navy);
       font-size: 22px;
       cursor: pointer;
     }
 
-    /* ABOUT: SIDEBAR + INTRODUCTION */
+    /* ---------------- MAIN PAGE / ABOUT ---------------- */
     .page-wrap {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -109,20 +120,36 @@
       gap: 55px;
       align-items: start;
     }
-    .profile-sidebar {
-      text-align: center;
-      min-width: 0;
-    }
-    .profile-photo {
-      display: block;
+    .profile-sidebar { text-align: center; min-width: 0; }
+    .profile-photo-wrap {
       width: 250px;
       height: 260px;
       margin: 0 auto 22px;
+      overflow: hidden;
       border-radius: 11px;
+      background: #eef1f4;
+      display: grid;
+      place-items: center;
+    }
+    .profile-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center top;
-      background: #eef1f4;
     }
+    .profile-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      padding: 18px;
+      color: #687587;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .profile-fallback.show { display: grid; }
     .profile-name {
       margin: 0;
       color: var(--navy);
@@ -135,27 +162,10 @@
       font-size: 14px;
       line-height: 1.65;
     }
-    .side-block {
-      margin: 20px 0;
-      text-align: left;
-    }
-    .side-block h3 {
-      margin: 0 0 5px;
-      color: #18283c;
-      font-size: 15px;
-    }
-    .side-block p {
-      margin: 0 0 3px;
-      color: #667386;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .side-block { margin: 20px 0; text-align: left; }
+    .side-block h3 { margin: 0 0 5px; color: #18283c; font-size: 15px; }
+    .side-block p { margin: 0 0 3px; color: #667386; font-size: 14px; overflow-wrap: anywhere; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
     .socials a {
       display: inline-flex;
       width: 39px;
@@ -182,15 +192,10 @@
       font-size: 16px;
       line-height: 1.6;
     }
-    .intro p {
-      margin: 0 0 19px;
-      font-size: 16px;
-      line-height: 1.85;
-      text-align: justify;
-    }
+    .intro p { margin: 0 0 19px; font-size: 16px; line-height: 1.85; text-align: justify; }
     .intro strong { color: #18283c; }
 
-    /* WIDE IMAGE SLIDER */
+    /* ---------------- WIDE IMAGE SLIDER ---------------- */
     .photo-slider {
       position: relative;
       margin: 55px 0 58px;
@@ -200,19 +205,9 @@
       aspect-ratio: 2.55 / 1;
       min-height: 230px;
     }
-    .slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity .45s ease;
-    }
-    .slide.active { opacity: 1; }
-    .slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .slide-placeholder {
       display: none;
       position: absolute;
@@ -224,7 +219,7 @@
       background: linear-gradient(135deg, #e9eef4, #dce4ed);
       text-align: center;
     }
-    .slide img[hidden] + .slide-placeholder { display: flex; }
+    .slide-placeholder.show { display: flex; }
     .slider-arrow {
       position: absolute;
       top: 50%;
@@ -263,11 +258,8 @@
     }
     .slider-dots button.active { background: white; }
 
-    /* SHARED CONTENT SECTIONS */
-    .content-section {
-      margin: 0 0 58px;
-      scroll-margin-top: 105px;
-    }
+    /* ---------------- SHARED SECTIONS ---------------- */
+    .content-section { margin: 0 0 58px; scroll-margin-top: 105px; }
     .section-heading {
       margin: 0 0 16px;
       padding: 0 0 11px;
@@ -277,7 +269,7 @@
       line-height: 1.35;
     }
 
-    /* NEWS */
+    /* ---------------- NEWS ---------------- */
     .news-row {
       display: grid;
       grid-template-columns: 145px minmax(0, 1fr);
@@ -288,7 +280,7 @@
     .news-date { color: #7b8795; font-size: 15px; }
     .news-text { color: #253246; font-size: 16px; line-height: 1.65; }
 
-    /* PUBLICATIONS — thumbnail / details / abstract / paper link */
+    /* ---------------- PUBLICATIONS ---------------- */
     .publication-list { border-top: 0; }
     .publication {
       display: grid;
@@ -298,12 +290,7 @@
       padding: 27px 0 30px;
       border-bottom: 1px solid #e6e8eb;
     }
-    .pub-number {
-      padding-top: 2px;
-      color: var(--accent);
-      font-size: 18px;
-      font-weight: 700;
-    }
+    .pub-number { padding-top: 2px; color: var(--accent); font-size: 18px; font-weight: 700; }
     .pub-thumb-wrap {
       width: 130px;
       height: 90px;
@@ -313,13 +300,7 @@
       border-radius: 6px;
       background: #f5f6f8;
     }
-    .pub-thumb {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: white;
-    }
+    .pub-thumb { display: block; width: 100%; height: 100%; object-fit: contain; background: white; }
     .pub-thumb-placeholder {
       display: none;
       width: 100%;
@@ -332,7 +313,7 @@
       line-height: 1.35;
       text-align: center;
     }
-    .pub-thumb[hidden] + .pub-thumb-placeholder { display: flex; }
+    .pub-thumb-placeholder.show { display: flex; }
     .pub-details { min-width: 0; }
     .pub-meta {
       display: inline-block;
@@ -345,26 +326,10 @@
       line-height: 1.6;
     }
     .pub-meta.published { background: #edf5ef; color: #356947; }
-    .pub-title {
-      margin: 0 0 7px;
-      color: #142d4e;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .pub-authors {
-      margin: 0 0 3px;
-      color: #697586;
-      font-size: 15px;
-      line-height: 1.55;
-    }
+    .pub-title { margin: 0 0 7px; color: #142d4e; font-size: 18px; font-weight: 700; line-height: 1.45; }
+    .pub-authors { margin: 0 0 3px; color: #697586; font-size: 15px; line-height: 1.55; }
     .pub-authors .me { color: var(--accent); }
-    .pub-journal {
-      margin: 0 0 9px;
-      color: #87909b;
-      font-size: 14px;
-      font-style: italic;
-    }
+    .pub-journal { margin: 0 0 9px; color: #87909b; font-size: 14px; font-style: italic; }
     .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pub-button {
       display: inline-block;
@@ -373,13 +338,13 @@
       border-radius: 4px;
       background: white;
       color: #344054;
-      font: inherit;
       font-size: 14px;
       line-height: 1.6;
       cursor: pointer;
       text-decoration: none;
     }
     .pub-button:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pub-button.disabled { color: #9aa2ad; background: #f7f7f7; cursor: not-allowed; }
     .pub-abstract {
       display: none;
       margin-top: 14px;
@@ -392,69 +357,32 @@
       text-align: justify;
     }
     .pub-abstract.open { display: block; }
-    .see-all {
-      display: block;
-      margin: 25px auto 0;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 600;
-    }
+    .see-all { display: block; margin: 25px auto 0; text-align: center; font-size: 16px; font-weight: 600; }
 
-    /* OTHER SIMPLE LIST SECTIONS */
-    .simple-entry {
-      padding: 15px 0;
-      border-bottom: 1px solid #e9ebee;
-    }
+    /* ---------------- OTHER CONTENT SECTIONS ---------------- */
+    .simple-entry { padding: 15px 0; border-bottom: 1px solid #e9ebee; }
     .simple-entry h3 { margin: 0 0 4px; color: var(--navy); font-size: 17px; }
     .simple-entry p { margin: 0; color: #687587; font-size: 15px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
-    .tag {
-      display: inline-block;
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      background: #fafafa;
-      color: #526174;
-      font-size: 14px;
-    }
-    .cv-link {
-      display: inline-block;
-      padding: 7px 15px;
-      border: 1px solid #cdd2d8;
-      border-radius: 4px;
-      color: var(--navy);
-    }
+    .tag { display: inline-block; padding: 5px 11px; border: 1px solid var(--line); border-radius: 5px; background: #fafafa; color: #526174; font-size: 14px; }
+    .cv-link { display: inline-block; padding: 7px 15px; border: 1px solid #cdd2d8; border-radius: 4px; color: var(--navy); }
     .cv-link:hover { background: var(--navy); color: white; text-decoration: none; }
-    .site-footer {
-      margin-top: 55px;
-      border-top: 1px solid var(--line);
-      padding: 25px 15px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
+    .site-footer { margin-top: 55px; border-top: 1px solid var(--line); padding: 25px 15px; color: var(--muted); text-align: center; font-size: 13px; }
 
-    /* TABLET + MOBILE */
+    /* ---------------- TABLET + MOBILE ---------------- */
     @media (max-width: 1000px) {
       .nav-wrap { flex-wrap: wrap; }
       .nav-links { gap: 13px; }
       .nav-links a { font-size: 14px; }
       .about-layout { grid-template-columns: 235px minmax(0, 1fr); gap: 35px; }
-      .profile-photo { width: 220px; height: 235px; }
+      .profile-photo-wrap { width: 220px; height: 235px; }
     }
     @media (max-width: 760px) {
       .nav-wrap { min-height: 68px; padding: 9px 16px; }
       .brand { min-width: 0; font-size: 18px; }
-      .brand img { width: 42px; height: 42px; }
+      .brand-avatar { width: 42px; height: 42px; flex-basis: 42px; }
       .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        padding: 4px 0 8px;
-      }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 0 8px; }
       .nav-links.open { display: flex; }
       .nav-links li { width: 100%; }
       .nav-links a { display: block; width: 100%; padding: 7px 2px; font-size: 15px; }
@@ -484,11 +412,14 @@
 </head>
 <body>
 
-  <!-- NAVIGATION: change menu labels or links here if needed -->
+  <!-- HEADER: navigation labels link to sections further down this page. -->
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Main navigation">
       <a class="brand" href="#about">
-        <img src="images/profile.jpg" alt="Atif Abrar Biswas" onerror="this.style.visibility='hidden'">
+        <span class="brand-avatar">
+          <img src="images/profile.jpg" alt="" onerror="this.remove()">
+          <span class="brand-initials">AB</span>
+        </span>
         <span>Atif Abrar Biswas</span>
       </a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -506,34 +437,37 @@
   </header>
 
   <main class="page-wrap">
-    <!-- ABOUT / PROFILE -->
+    <!-- ABOUT: change the profile image by uploading images/profile.jpg -->
     <section class="about-layout" id="about">
       <aside class="profile-sidebar">
-        <img class="profile-photo" src="images/profile.jpg" alt="Atif Abrar Biswas profile photo">
+        <div class="profile-photo-wrap">
+          <img class="profile-photo" src="images/profile.jpg" alt="Atif Abrar Biswas profile photo" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+          <div class="profile-fallback">Upload your profile photo as<br><strong>images/profile.jpg</strong></div>
+        </div>
         <h2 class="profile-name">Atif Abrar Biswas</h2>
         <p class="profile-role">Industrial &amp; Production Engineering<br>RUET, Rajshahi, Bangladesh</p>
 
         <div class="side-block">
           <h3>Location</h3>
-          <p>Rajshahi, Bangladesh</p>
+          <p>Bangladesh</p>
         </div>
         <div class="side-block">
           <h3>Contact</h3>
-          <!-- Replace this with your real email address -->
-          <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
+          <!-- Replace with your real email address. -->
+          <p><a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></p>
         </div>
         <div class="socials">
-          <!-- Replace # with your real profile URLs -->
+          <!-- Replace # with your real Google Scholar and LinkedIn profile links. -->
           <a href="#" aria-label="Google Scholar" title="Google Scholar">GS</a>
           <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
           <a href="https://github.com/atifabrarbiswas" aria-label="GitHub" title="GitHub">GH</a>
-          <a href="mailto:your-email@example.com" aria-label="Email" title="Email">@</a>
+          <a href="mailto:YOUR-EMAIL@example.com" aria-label="Email" title="Email">@</a>
         </div>
       </aside>
 
       <div class="intro">
         <h1>Atif Abrar Biswas</h1>
-        <p class="intro-subtitle">Industrial &amp; Production Engineering | Operations Research | Mathematical Optimization | Machine Learning</p>
+        <p class="intro-subtitle">IPE Graduate, RUET | Operations Research | Mathematical Optimization | Machine Learning</p>
         <p>
           Welcome to my academic and research portfolio. I have an academic background in
           <strong>Industrial &amp; Production Engineering</strong> at
@@ -558,18 +492,18 @@
       </div>
     </section>
 
-    <!-- WIDE PHOTO SLIDER: upload your photos to images/slider-1.jpg, etc. -->
+    <!-- SLIDER: upload images/slider-1.jpg, images/slider-2.jpg, images/slider-3.jpg -->
     <section class="photo-slider" aria-label="Photo gallery">
       <div class="slide active">
-        <img src="images/slider-1.jpg" alt="Portfolio gallery image 1" onerror="this.hidden=true">
+        <img src="images/slider-1.jpg" alt="University or academic event photo" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
         <div class="slide-placeholder">Upload your first banner photo as <strong>images/slider-1.jpg</strong></div>
       </div>
       <div class="slide">
-        <img src="images/slider-2.jpg" alt="Portfolio gallery image 2" onerror="this.hidden=true">
+        <img src="images/slider-2.jpg" alt="Competition or award photo" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
         <div class="slide-placeholder">Upload your second banner photo as <strong>images/slider-2.jpg</strong></div>
       </div>
       <div class="slide">
-        <img src="images/slider-3.jpg" alt="Portfolio gallery image 3" onerror="this.hidden=true">
+        <img src="images/slider-3.jpg" alt="Industrial visit or research presentation photo" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
         <div class="slide-placeholder">Upload your third banner photo as <strong>images/slider-3.jpg</strong></div>
       </div>
       <button class="slider-arrow prev" id="prevSlide" type="button" aria-label="Previous photo">‹</button>
@@ -577,7 +511,7 @@
       <div class="slider-dots" id="sliderDots" aria-label="Choose photo"></div>
     </section>
 
-    <!-- NEWS: replace the sample entries with your actual updates -->
+    <!-- NEWS: replace these sample lines with real dates and updates. -->
     <section class="content-section" id="news">
       <h2 class="section-heading">News</h2>
       <div class="news-row">
@@ -594,16 +528,15 @@
       </div>
     </section>
 
-    <!-- SELECTED PUBLICATIONS -->
+    <!-- SELECTED PUBLICATIONS: duplicate one article block to add another paper. -->
     <section class="content-section" id="publications">
       <h2 class="section-heading">Selected Publications</h2>
       <div class="publication-list">
 
-        <!-- PUBLICATION 1: duplicate this whole article to add another paper -->
         <article class="publication">
           <div class="pub-number">1.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-1.jpg" alt="Publication 1 thumbnail" onerror="this.hidden=true">
+            <img class="pub-thumb" src="images/publication-1.jpg" alt="Publication 1 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
             <div class="pub-thumb-placeholder">Upload<br>publication-1.jpg</div>
           </div>
           <div class="pub-details">
@@ -613,7 +546,7 @@
             <p class="pub-journal">Under Review in Journal Name, Year</p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button" href="papers/publication-1.pdf" target="_blank" rel="noopener">Paper</a>
+              <a class="pub-button paper-link" href="papers/publication-1.pdf" target="_blank" rel="noopener">Paper</a>
             </div>
             <div class="pub-abstract">
               Add the full abstract of this research paper here. Briefly describe the research problem,
@@ -623,11 +556,10 @@
           </div>
         </article>
 
-        <!-- PUBLICATION 2 -->
         <article class="publication">
           <div class="pub-number">2.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-2.jpg" alt="Publication 2 thumbnail" onerror="this.hidden=true">
+            <img class="pub-thumb" src="images/publication-2.jpg" alt="Publication 2 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
             <div class="pub-thumb-placeholder">Upload<br>publication-2.jpg</div>
           </div>
           <div class="pub-details">
@@ -637,7 +569,7 @@
             <p class="pub-journal">Published in Journal Name, Year</p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button" href="papers/publication-2.pdf" target="_blank" rel="noopener">Paper</a>
+              <a class="pub-button paper-link" href="papers/publication-2.pdf" target="_blank" rel="noopener">Paper</a>
             </div>
             <div class="pub-abstract">
               Add the abstract for your second paper here. The Abstract button opens and closes this
@@ -646,11 +578,10 @@
           </div>
         </article>
 
-        <!-- PUBLICATION 3 -->
         <article class="publication">
           <div class="pub-number">3.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-3.jpg" alt="Publication 3 thumbnail" onerror="this.hidden=true">
+            <img class="pub-thumb" src="images/publication-3.jpg" alt="Publication 3 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
             <div class="pub-thumb-placeholder">Upload<br>publication-3.jpg</div>
           </div>
           <div class="pub-details">
@@ -660,11 +591,9 @@
             <p class="pub-journal">Presented at Conference Name, Year</p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button" href="papers/publication-3.pdf" target="_blank" rel="noopener">Paper</a>
+              <a class="pub-button paper-link" href="papers/publication-3.pdf" target="_blank" rel="noopener">Paper</a>
             </div>
-            <div class="pub-abstract">
-              Add the abstract or a short summary of your conference paper here.
-            </div>
+            <div class="pub-abstract">Add the abstract or a short summary of your conference paper here.</div>
           </div>
         </article>
 
@@ -672,7 +601,6 @@
       <a class="see-all" href="#publications">See all publications →</a>
     </section>
 
-    <!-- RESEARCH -->
     <section class="content-section" id="research">
       <h2 class="section-heading">Research</h2>
       <div class="simple-entry">
@@ -685,7 +613,6 @@
       </div>
     </section>
 
-    <!-- AWARDS -->
     <section class="content-section" id="awards">
       <h2 class="section-heading">Awards &amp; Achievements</h2>
       <div class="simple-entry">
@@ -694,7 +621,6 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section class="content-section" id="projects">
       <h2 class="section-heading">Projects</h2>
       <div class="simple-entry">
@@ -703,7 +629,6 @@
       </div>
     </section>
 
-    <!-- HOBBIES -->
     <section class="content-section" id="hobbies">
       <h2 class="section-heading">Hobbies</h2>
       <div class="tag-list">
@@ -712,7 +637,6 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS -->
     <section class="content-section" id="certifications">
       <h2 class="section-heading">Certifications</h2>
       <div class="simple-entry">
@@ -721,7 +645,6 @@
       </div>
     </section>
 
-    <!-- CV: this filename matches the CV already visible in your repository -->
     <section class="content-section" id="cv">
       <h2 class="section-heading">Curriculum Vitae</h2>
       <p>You can view or download my CV using the link below.</p>
@@ -748,7 +671,7 @@
       });
     });
 
-    // Publication abstract buttons: each button opens its own abstract
+    // Show or hide the abstract belonging to the clicked publication
     document.querySelectorAll('.abstract-toggle').forEach(function (button) {
       button.addEventListener('click', function () {
         const abstract = button.closest('.pub-details').querySelector('.pub-abstract');
@@ -758,7 +681,7 @@
       });
     });
 
-    // Photo slider
+    // Photo slider controls
     const slides = Array.from(document.querySelectorAll('.slide'));
     const dotsContainer = document.getElementById('sliderDots');
     let currentSlide = 0;
@@ -774,12 +697,8 @@
 
     function showSlide(index) {
       currentSlide = (index + slides.length) % slides.length;
-      slides.forEach(function (slide, i) {
-        slide.classList.toggle('active', i === currentSlide);
-      });
-      Array.from(dotsContainer.children).forEach(function (dot, i) {
-        dot.classList.toggle('active', i === currentSlide);
-      });
+      slides.forEach(function (slide, i) { slide.classList.toggle('active', i === currentSlide); });
+      Array.from(dotsContainer.children).forEach(function (dot, i) { dot.classList.toggle('active', i === currentSlide); });
     }
     function nextSlide() { showSlide(currentSlide + 1); }
     function previousSlide() { showSlide(currentSlide - 1); }
@@ -787,16 +706,12 @@
       clearInterval(sliderTimer);
       sliderTimer = setInterval(nextSlide, 5000);
     }
-    document.getElementById('nextSlide').addEventListener('click', function () {
-      nextSlide(); restartSlider();
-    });
-    document.getElementById('prevSlide').addEventListener('click', function () {
-      previousSlide(); restartSlider();
-    });
+    document.getElementById('nextSlide').addEventListener('click', function () { nextSlide(); restartSlider(); });
+    document.getElementById('prevSlide').addEventListener('click', function () { previousSlide(); restartSlider(); });
     showSlide(0);
     restartSlider();
 
-    // Automatic current year in footer
+    // Current year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
