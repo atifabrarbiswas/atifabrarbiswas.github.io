@@ -1,580 +1,803 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Academic and Research Portfolio of Atif Abrar Biswas">
-<title>Atif Abrar Biswas | Academic Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic and research portfolio of Atif Abrar Biswas.">
+  <meta name="author" content="Atif Abrar Biswas">
+  <title>Atif Abrar Biswas | Academic Portfolio</title>
 
-<style>
-:root {
-  --primary: #17365d;
-  --accent: #c84b31;
-  --text: #263445;
-  --muted: #718096;
-  --border: #e5e7eb;
-  --background: #ffffff;
-  --soft: #f7f8fa;
-}
+  <style>
+    :root {
+      --navy: #142d4e;
+      --ink: #202b3a;
+      --muted: #788392;
+      --accent: #c94b32;
+      --line: #e2e5e9;
+      --soft: #f5f6f7;
+      --white: #fff;
+      --max-width: 1240px;
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    img { max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--text);
-  line-height: 1.8;
-}
+    /* TOP NAVIGATION */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .nav-wrap {
+      max-width: var(--max-width);
+      min-height: 82px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 220px;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: #eef1f4;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(12px, 2vw, 27px);
+      padding: 0;
+      margin: 0;
+    }
+    .nav-links a {
+      color: #18283c;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); text-decoration: none; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 6px;
+      padding: 7px 11px;
+      color: var(--navy);
+      font-size: 22px;
+      cursor: pointer;
+    }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
+    /* ABOUT: SIDEBAR + INTRODUCTION */
+    .page-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 36px 22px 0;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 55px;
+      align-items: start;
+    }
+    .profile-sidebar {
+      text-align: center;
+      min-width: 0;
+    }
+    .profile-photo {
+      display: block;
+      width: 250px;
+      height: 260px;
+      margin: 0 auto 22px;
+      border-radius: 11px;
+      object-fit: cover;
+      object-position: center top;
+      background: #eef1f4;
+    }
+    .profile-name {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .profile-role {
+      margin: 7px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .side-block {
+      margin: 20px 0;
+      text-align: left;
+    }
+    .side-block h3 {
+      margin: 0 0 5px;
+      color: #18283c;
+      font-size: 15px;
+    }
+    .side-block p {
+      margin: 0 0 3px;
+      color: #667386;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .socials a {
+      display: inline-flex;
+      width: 39px;
+      height: 39px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f0f1f3;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
 
-a:hover {
-  text-decoration: underline;
-}
+    .intro { min-width: 0; }
+    .intro h1 {
+      margin: 22px 0 12px;
+      color: var(--navy);
+      font-size: clamp(30px, 3.2vw, 39px);
+      line-height: 1.2;
+    }
+    .intro-subtitle {
+      margin: 20px 0 24px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .intro p {
+      margin: 0 0 19px;
+      font-size: 16px;
+      line-height: 1.85;
+      text-align: justify;
+    }
+    .intro strong { color: #18283c; }
 
-/* NAVIGATION */
+    /* WIDE IMAGE SLIDER */
+    .photo-slider {
+      position: relative;
+      margin: 55px 0 58px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #edf0f3;
+      aspect-ratio: 2.55 / 1;
+      min-height: 230px;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide-placeholder {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #64748b;
+      background: linear-gradient(135deg, #e9eef4, #dce4ed);
+      text-align: center;
+    }
+    .slide img[hidden] + .slide-placeholder { display: flex; }
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 46px;
+      height: 56px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: rgba(26, 39, 55, .48);
+      font-size: 27px;
+      cursor: pointer;
+    }
+    .slider-arrow:hover { background: rgba(26, 39, 55, .75); }
+    .slider-arrow.prev { left: 15px; }
+    .slider-arrow.next { right: 15px; }
+    .slider-dots {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+    }
+    .slider-dots button {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+      cursor: pointer;
+      padding: 0;
+    }
+    .slider-dots button.active { background: white; }
 
-.navbar {
-  max-width: 1240px;
-  margin: auto;
-  padding: 16px 25px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  background: rgba(255,255,255,0.97);
-  z-index: 100;
-}
+    /* SHARED CONTENT SECTIONS */
+    .content-section {
+      margin: 0 0 58px;
+      scroll-margin-top: 105px;
+    }
+    .section-heading {
+      margin: 0 0 16px;
+      padding: 0 0 11px;
+      border-bottom: 1px solid #dfe3e7;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.35;
+    }
 
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  color: var(--primary);
-  white-space: nowrap;
-}
+    /* NEWS */
+    .news-row {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 18px;
+      padding: 12px 9px;
+      border-bottom: 1px solid #e9ebee;
+    }
+    .news-date { color: #7b8795; font-size: 15px; }
+    .news-text { color: #253246; font-size: 16px; line-height: 1.65; }
 
-.nav-links {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-  flex-wrap: wrap;
-}
+    /* PUBLICATIONS — thumbnail / details / abstract / paper link */
+    .publication-list { border-top: 0; }
+    .publication {
+      display: grid;
+      grid-template-columns: 35px 130px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 27px 0 30px;
+      border-bottom: 1px solid #e6e8eb;
+    }
+    .pub-number {
+      padding-top: 2px;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .pub-thumb-wrap {
+      width: 130px;
+      height: 90px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #d9dee5;
+      border-radius: 6px;
+      background: #f5f6f8;
+    }
+    .pub-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: white;
+    }
+    .pub-thumb-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      color: #7b8795;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .pub-thumb[hidden] + .pub-thumb-placeholder { display: flex; }
+    .pub-details { min-width: 0; }
+    .pub-meta {
+      display: inline-block;
+      margin: 0 0 6px;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: #f0f1f2;
+      color: #465467;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .pub-meta.published { background: #edf5ef; color: #356947; }
+    .pub-title {
+      margin: 0 0 7px;
+      color: #142d4e;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .pub-authors {
+      margin: 0 0 3px;
+      color: #697586;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .pub-authors .me { color: var(--accent); }
+    .pub-journal {
+      margin: 0 0 9px;
+      color: #87909b;
+      font-size: 14px;
+      font-style: italic;
+    }
+    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pub-button {
+      display: inline-block;
+      padding: 4px 13px;
+      border: 1px solid #cdd2d8;
+      border-radius: 4px;
+      background: white;
+      color: #344054;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .pub-button:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pub-abstract {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 17px;
+      border-left: 3px solid var(--accent);
+      background: #f7f7f8;
+      color: #657184;
+      font-size: 15px;
+      line-height: 1.75;
+      text-align: justify;
+    }
+    .pub-abstract.open { display: block; }
+    .see-all {
+      display: block;
+      margin: 25px auto 0;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
 
-.nav-links a {
-  color: #263445;
-  font-size: 15px;
-  font-weight: 500;
-}
+    /* OTHER SIMPLE LIST SECTIONS */
+    .simple-entry {
+      padding: 15px 0;
+      border-bottom: 1px solid #e9ebee;
+    }
+    .simple-entry h3 { margin: 0 0 4px; color: var(--navy); font-size: 17px; }
+    .simple-entry p { margin: 0; color: #687587; font-size: 15px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fafafa;
+      color: #526174;
+      font-size: 14px;
+    }
+    .cv-link {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid #cdd2d8;
+      border-radius: 4px;
+      color: var(--navy);
+    }
+    .cv-link:hover { background: var(--navy); color: white; text-decoration: none; }
+    .site-footer {
+      margin-top: 55px;
+      border-top: 1px solid var(--line);
+      padding: 25px 15px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
 
-.nav-links a:hover {
-  color: var(--accent);
-}
-
-.menu-btn {
-  display: none;
-  border: 0;
-  background: none;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-/* MAIN LAYOUT */
-
-.container {
-  max-width: 1240px;
-  margin: 35px auto;
-  padding: 0 25px;
-  display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 55px;
-  align-items: start;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-  text-align: center;
-  position: sticky;
-  top: 95px;
-}
-
-.profile-img {
-  width: 220px;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 12px;
-  background: #e9edf2;
-}
-
-.sidebar h2 {
-  font-size: 21px;
-  color: var(--primary);
-  margin-top: 15px;
-}
-
-.sidebar .designation {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 22px;
-}
-
-.sidebar-info {
-  text-align: left;
-  margin-top: 20px;
-}
-
-.sidebar-info h3 {
-  font-size: 15px;
-  color: #172b45;
-  margin-bottom: 5px;
-}
-
-.sidebar-info p {
-  color: var(--muted);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.social-links a {
-  background: #f0f1f3;
-  color: var(--primary);
-  width: 39px;
-  height: 39px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-/* CONTENT */
-
-.content {
-  min-width: 0;
-}
-
-.hero h1 {
-  font-size: 36px;
-  color: var(--primary);
-  margin-bottom: 5px;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin-bottom: 24px;
-  font-size: 16px;
-}
-
-.hero p {
-  font-size: 16px;
-  text-align: justify;
-  margin-bottom: 20px;
-}
-
-section {
-  margin-top: 55px;
-  scroll-margin-top: 95px;
-}
-
-.section-title {
-  font-size: 25px;
-  color: var(--primary);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
-  margin-bottom: 22px;
-}
-
-.item {
-  padding: 17px 0;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.item h3 {
-  font-size: 17px;
-  color: #172b45;
-  margin-bottom: 5px;
-}
-
-.item p {
-  font-size: 15px;
-  color: #596779;
-}
-
-.date {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 5px;
-}
-
-.tag {
-  display: inline-block;
-  background: #f0f1f3;
-  color: #45566b;
-  padding: 3px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  margin-bottom: 7px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.skill {
-  background: var(--soft);
-  border: 1px solid var(--border);
-  padding: 7px 13px;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-.cv-button {
-  display: inline-block;
-  background: var(--primary);
-  color: white;
-  padding: 10px 22px;
-  border-radius: 5px;
-  margin-top: 12px;
-}
-
-.cv-button:hover {
-  background: var(--accent);
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  border-top: 1px solid var(--border);
-  padding: 25px;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 70px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media(max-width: 850px) {
-  .navbar {
-    flex-wrap: wrap;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    gap: 10px;
-    padding: 15px 0;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .sidebar {
-    position: static;
-    max-width: 300px;
-    margin: auto;
-  }
-
-  .sidebar-info {
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: 29px;
-  }
-}
-</style>
+    /* TABLET + MOBILE */
+    @media (max-width: 1000px) {
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 14px; }
+      .about-layout { grid-template-columns: 235px minmax(0, 1fr); gap: 35px; }
+      .profile-photo { width: 220px; height: 235px; }
+    }
+    @media (max-width: 760px) {
+      .nav-wrap { min-height: 68px; padding: 9px 16px; }
+      .brand { min-width: 0; font-size: 18px; }
+      .brand img { width: 42px; height: 42px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 4px 0 8px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; width: 100%; padding: 7px 2px; font-size: 15px; }
+      .page-wrap { padding: 25px 16px 0; }
+      .about-layout { grid-template-columns: 1fr; gap: 28px; }
+      .profile-sidebar { max-width: 320px; margin: 0 auto; }
+      .side-block { text-align: center; }
+      .intro h1 { margin-top: 0; font-size: 31px; }
+      .intro p { text-align: left; }
+      .photo-slider { margin: 38px 0 45px; aspect-ratio: 1.7 / 1; min-height: 190px; }
+      .news-row { grid-template-columns: 105px minmax(0, 1fr); gap: 12px; }
+      .news-date, .news-text { font-size: 14px; }
+      .publication { grid-template-columns: 25px 90px minmax(0, 1fr); gap: 10px; padding: 22px 0; }
+      .pub-thumb-wrap { width: 90px; height: 75px; }
+      .pub-title { font-size: 15px; }
+      .pub-authors { font-size: 13px; }
+      .pub-journal { font-size: 13px; }
+      .pub-meta { font-size: 11px; }
+      .pub-abstract { font-size: 13px; padding: 10px 12px; }
+    }
+    @media (max-width: 420px) {
+      .publication { grid-template-columns: 22px 72px minmax(0, 1fr); gap: 8px; }
+      .pub-thumb-wrap { width: 72px; height: 68px; }
+      .news-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- NAVIGATION -->
-<nav class="navbar">
-  <a href="#about" class="logo">Atif Abrar Biswas</a>
+  <!-- NAVIGATION: change menu labels or links here if needed -->
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#about">
+        <img src="images/profile.jpg" alt="Atif Abrar Biswas" onerror="this.style.visibility='hidden'">
+        <span>Atif Abrar Biswas</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="active" href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <main class="page-wrap">
+    <!-- ABOUT / PROFILE -->
+    <section class="about-layout" id="about">
+      <aside class="profile-sidebar">
+        <img class="profile-photo" src="images/profile.jpg" alt="Atif Abrar Biswas profile photo">
+        <h2 class="profile-name">Atif Abrar Biswas</h2>
+        <p class="profile-role">Industrial &amp; Production Engineering<br>RUET, Rajshahi, Bangladesh</p>
 
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#awards">Awards</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+        <div class="side-block">
+          <h3>Location</h3>
+          <p>Rajshahi, Bangladesh</p>
+        </div>
+        <div class="side-block">
+          <h3>Contact</h3>
+          <!-- Replace this with your real email address -->
+          <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
+        </div>
+        <div class="socials">
+          <!-- Replace # with your real profile URLs -->
+          <a href="#" aria-label="Google Scholar" title="Google Scholar">GS</a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
+          <a href="https://github.com/atifabrarbiswas" aria-label="GitHub" title="GitHub">GH</a>
+          <a href="mailto:your-email@example.com" aria-label="Email" title="Email">@</a>
+        </div>
+      </aside>
 
-<div class="container">
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-
-    <!-- Upload your own photo as profile.jpg -->
-    <img src="profile.jpg"
-         alt="Atif Abrar Biswas"
-         class="profile-img">
-
-    <h2>Atif Abrar Biswas</h2>
-
-    <p class="designation">
-      Industrial & Production Engineering<br>
-      RUET, Rajshahi, Bangladesh
-    </p>
-
-    <div class="sidebar-info">
-      <h3>Location</h3>
-      <p>Bangladesh</p>
-    </div>
-
-    <div class="sidebar-info" id="contact">
-      <h3>Contact</h3>
-      <p>your-email@example.com</p>
-    </div>
-
-    <div class="social-links">
-      <a href="#" title="Google Scholar">G</a>
-      <a href="#" title="LinkedIn">in</a>
-      <a href="https://github.com/atifabrarbiswas"
-         title="GitHub">GH</a>
-      <a href="mailto:your-email@example.com"
-         title="Email">@</a>
-    </div>
-
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <main class="content">
-
-    <!-- ABOUT -->
-    <section class="hero" id="about">
-
-      <h1>Atif Abrar Biswas</h1>
-
-      <p class="subtitle">
-        Industrial & Production Engineering |
-        Operations Research |
-        Mathematical Optimization |
-        Machine Learning
-      </p>
-
-      <p>
-        Welcome to my academic and research portfolio.
-        I am an Industrial & Production Engineering
-        graduate from Rajshahi University of Engineering
-        & Technology (RUET), Bangladesh.
-      </p>
-
-      <p>
-        My research interests focus on Operations Research,
-        mathematical optimization, artificial intelligence,
-        machine learning, and data-driven decision-making.
-        I am interested in developing computational models
-        and intelligent decision-support frameworks for
-        complex engineering and industrial problems.
-      </p>
-
-      <p>
-        My broader interests include multi-objective
-        optimization, scheduling, supply chain management,
-        inventory management, natural language processing,
-        and sustainable industrial systems.
-      </p>
-
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education">
-
-      <h2 class="section-title">Education</h2>
-
-      <div class="item">
-        <div class="date">2022 – Present</div>
-        <h3>B.Sc. in Industrial & Production Engineering</h3>
+      <div class="intro">
+        <h1>Atif Abrar Biswas</h1>
+        <p class="intro-subtitle">Industrial &amp; Production Engineering | Operations Research | Mathematical Optimization | Machine Learning</p>
         <p>
-          Rajshahi University of Engineering & Technology (RUET)<br>
-          Rajshahi, Bangladesh
+          Welcome to my academic and research portfolio. I have an academic background in
+          <strong>Industrial &amp; Production Engineering</strong> at
+          <strong>Rajshahi University of Engineering &amp; Technology (RUET)</strong>, Bangladesh.
+          This website presents my academic interests, research activities, publications,
+          projects, achievements and professional development.
+        </p>
+        <p>
+          My research interests focus on <strong>Operations Research</strong> and
+          <strong>AI-driven decision-making</strong>, particularly the integration of
+          mathematical optimization, machine learning and intelligent computational methods
+          to address engineering and industrial problems. My broader interests include
+          multi-objective optimization, scheduling, supply chain management, inventory
+          management and natural language processing.
+        </p>
+        <p>
+          I am interested in developing data-driven optimization and decision-support
+          frameworks that combine predictive and prescriptive analytics for applications
+          in manufacturing, supply chains and sustainable industrial systems.
+          Please explore the sections below to learn more about my work.
         </p>
       </div>
-
     </section>
 
-    <!-- RESEARCH INTERESTS -->
-    <section id="interests">
-
-      <h2 class="section-title">Research Interests</h2>
-
-      <div class="skill-list">
-        <span class="skill">Operations Research</span>
-        <span class="skill">Mathematical Optimization</span>
-        <span class="skill">Multi-objective Optimization</span>
-        <span class="skill">Machine Learning</span>
-        <span class="skill">Artificial Intelligence</span>
-        <span class="skill">Supply Chain Management</span>
-        <span class="skill">Scheduling</span>
-        <span class="skill">Natural Language Processing</span>
-        <span class="skill">Decision Support Systems</span>
+    <!-- WIDE PHOTO SLIDER: upload your photos to images/slider-1.jpg, etc. -->
+    <section class="photo-slider" aria-label="Photo gallery">
+      <div class="slide active">
+        <img src="images/slider-1.jpg" alt="Portfolio gallery image 1" onerror="this.hidden=true">
+        <div class="slide-placeholder">Upload your first banner photo as <strong>images/slider-1.jpg</strong></div>
       </div>
-
+      <div class="slide">
+        <img src="images/slider-2.jpg" alt="Portfolio gallery image 2" onerror="this.hidden=true">
+        <div class="slide-placeholder">Upload your second banner photo as <strong>images/slider-2.jpg</strong></div>
+      </div>
+      <div class="slide">
+        <img src="images/slider-3.jpg" alt="Portfolio gallery image 3" onerror="this.hidden=true">
+        <div class="slide-placeholder">Upload your third banner photo as <strong>images/slider-3.jpg</strong></div>
+      </div>
+      <button class="slider-arrow prev" id="prevSlide" type="button" aria-label="Previous photo">‹</button>
+      <button class="slider-arrow next" id="nextSlide" type="button" aria-label="Next photo">›</button>
+      <div class="slider-dots" id="sliderDots" aria-label="Choose photo"></div>
     </section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications">
-
-      <h2 class="section-title">Selected Publications</h2>
-
-      <div class="item">
-        <span class="tag">Add publication details</span>
-        <h3>Publication Title</h3>
-        <p>
-          Author names and journal information.
-          Add publication year, DOI and paper link here.
-        </p>
+    <!-- NEWS: replace the sample entries with your actual updates -->
+    <section class="content-section" id="news">
+      <h2 class="section-heading">News</h2>
+      <div class="news-row">
+        <div class="news-date">Month Year</div>
+        <div class="news-text">Add your latest research submission, publication, award or academic update here.</div>
       </div>
-
-      <div class="item">
-        <span class="tag">Conference Paper</span>
-        <h3>Conference Research Paper</h3>
-        <p>
-          Add your conference paper title, authors,
-          conference name and year.
-        </p>
+      <div class="news-row">
+        <div class="news-date">Month Year</div>
+        <div class="news-text">Add another important academic or professional update here.</div>
       </div>
+      <div class="news-row">
+        <div class="news-date">Month Year</div>
+        <div class="news-text">Mention a conference presentation, competition result, training or achievement here.</div>
+      </div>
+    </section>
 
+    <!-- SELECTED PUBLICATIONS -->
+    <section class="content-section" id="publications">
+      <h2 class="section-heading">Selected Publications</h2>
+      <div class="publication-list">
+
+        <!-- PUBLICATION 1: duplicate this whole article to add another paper -->
+        <article class="publication">
+          <div class="pub-number">1.</div>
+          <div class="pub-thumb-wrap">
+            <img class="pub-thumb" src="images/publication-1.jpg" alt="Publication 1 thumbnail" onerror="this.hidden=true">
+            <div class="pub-thumb-placeholder">Upload<br>publication-1.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta">Under Review · Journal Name · Year</span>
+            <h3 class="pub-title">Add Your First Research Paper Title Here</h3>
+            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One, Co-author Two</p>
+            <p class="pub-journal">Under Review in Journal Name, Year</p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button" href="papers/publication-1.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              Add the full abstract of this research paper here. Briefly describe the research problem,
+              objective, methodology, proposed approach, key findings and contribution. This text will
+              appear when a visitor clicks the Abs button.
+            </div>
+          </div>
+        </article>
+
+        <!-- PUBLICATION 2 -->
+        <article class="publication">
+          <div class="pub-number">2.</div>
+          <div class="pub-thumb-wrap">
+            <img class="pub-thumb" src="images/publication-2.jpg" alt="Publication 2 thumbnail" onerror="this.hidden=true">
+            <div class="pub-thumb-placeholder">Upload<br>publication-2.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta published">Published · Journal Name · Year</span>
+            <h3 class="pub-title">Add Your Second Research Paper Title Here</h3>
+            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One, Co-author Two</p>
+            <p class="pub-journal">Published in Journal Name, Year</p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button" href="papers/publication-2.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              Add the abstract for your second paper here. The Abstract button opens and closes this
+              description without taking the visitor to another page.
+            </div>
+          </div>
+        </article>
+
+        <!-- PUBLICATION 3 -->
+        <article class="publication">
+          <div class="pub-number">3.</div>
+          <div class="pub-thumb-wrap">
+            <img class="pub-thumb" src="images/publication-3.jpg" alt="Publication 3 thumbnail" onerror="this.hidden=true">
+            <div class="pub-thumb-placeholder">Upload<br>publication-3.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta">Conference Paper · Year</span>
+            <h3 class="pub-title">Add Your Third Research Paper Title Here</h3>
+            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One</p>
+            <p class="pub-journal">Presented at Conference Name, Year</p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button" href="papers/publication-3.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              Add the abstract or a short summary of your conference paper here.
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <a class="see-all" href="#publications">See all publications →</a>
     </section>
 
     <!-- RESEARCH -->
-    <section id="research">
-
-      <h2 class="section-title">Research</h2>
-
-      <div class="item">
-        <h3>Operations Research & Optimization</h3>
-        <p>
-          Research on optimization techniques,
-          scheduling problems and computational
-          decision-making.
-        </p>
+    <section class="content-section" id="research">
+      <h2 class="section-heading">Research</h2>
+      <div class="simple-entry">
+        <h3>Research Area One</h3>
+        <p>Describe your research topic, problem, methods and current progress.</p>
       </div>
-
-      <div class="item">
-        <h3>AI and Machine Learning Applications</h3>
-        <p>
-          Exploring machine learning and artificial
-          intelligence for data-driven engineering
-          and industrial applications.
-        </p>
+      <div class="simple-entry">
+        <h3>Research Area Two</h3>
+        <p>Describe another research interest or ongoing research activity.</p>
       </div>
-
     </section>
 
     <!-- AWARDS -->
-    <section id="awards">
-
-      <h2 class="section-title">Awards & Achievements</h2>
-
-      <div class="item">
-        <h3>Add Your Award or Achievement</h3>
-        <p>
-          Add competition name, award, institution
-          and achievement year.
-        </p>
+    <section class="content-section" id="awards">
+      <h2 class="section-heading">Awards &amp; Achievements</h2>
+      <div class="simple-entry">
+        <h3>Add Award or Achievement</h3>
+        <p>Competition or award name · Awarding organization · Year</p>
       </div>
-
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects">
-
-      <h2 class="section-title">Projects</h2>
-
-      <div class="item">
-        <h3>Academic and Engineering Projects</h3>
-        <p>
-          Add your project title, objectives,
-          methodology, tools and project outcomes.
-        </p>
+    <section class="content-section" id="projects">
+      <h2 class="section-heading">Projects</h2>
+      <div class="simple-entry">
+        <h3>Add Project Title</h3>
+        <p>Write a short description of the project, tools used and outcome.</p>
       </div>
+    </section>
 
+    <!-- HOBBIES -->
+    <section class="content-section" id="hobbies">
+      <h2 class="section-heading">Hobbies</h2>
+      <div class="tag-list">
+        <span class="tag">Add your hobby</span>
+        <span class="tag">Add another interest</span>
+      </div>
     </section>
 
     <!-- CERTIFICATIONS -->
-    <section id="certifications">
-
-      <h2 class="section-title">Certifications</h2>
-
-      <div class="item">
+    <section class="content-section" id="certifications">
+      <h2 class="section-heading">Certifications</h2>
+      <div class="simple-entry">
         <h3>Add Certification Name</h3>
-        <p>
-          Issuing organization · Year
-        </p>
+        <p>Issuing organization · Year</p>
       </div>
-
     </section>
 
-    <!-- CV -->
-    <section id="cv">
-
-      <h2 class="section-title">Curriculum Vitae</h2>
-
-      <p>
-        For more information about my academic
-        background and experience, please see my CV.
-      </p>
-
-      <a href="Atif_Abrar_Biswas_CV.pdf"
-         class="cv-button"
-         target="_blank">
-        View / Download CV
-      </a>
-
+    <!-- CV: this filename matches the CV already visible in your repository -->
+    <section class="content-section" id="cv">
+      <h2 class="section-heading">Curriculum Vitae</h2>
+      <p>You can view or download my CV using the link below.</p>
+      <a class="cv-link" href="Atif_Abrar_Biswas_CV.pdf" target="_blank" rel="noopener">View / Download CV</a>
     </section>
-
   </main>
-</div>
 
-<footer>
-  © 2026 Atif Abrar Biswas |
-  Academic & Research Portfolio
-</footer>
+  <footer class="site-footer">
+    © <span id="year"></span> Atif Abrar Biswas · Academic &amp; Research Portfolio
+  </footer>
 
-<script>
-function toggleMenu() {
-  document.getElementById("navLinks")
-    .classList.toggle("active");
-}
-</script>
+  <script>
+    // Mobile navigation menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
 
+    // Publication abstract buttons: each button opens its own abstract
+    document.querySelectorAll('.abstract-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const abstract = button.closest('.pub-details').querySelector('.pub-abstract');
+        const isOpen = abstract.classList.toggle('open');
+        button.textContent = isOpen ? 'Hide' : 'Abs';
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // Photo slider
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+    let sliderTimer;
+
+    slides.forEach(function (_, index) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Show photo ' + (index + 1));
+      dot.addEventListener('click', function () { showSlide(index); restartSlider(); });
+      dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+      Array.from(dotsContainer.children).forEach(function (dot, i) {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function previousSlide() { showSlide(currentSlide - 1); }
+    function restartSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5000);
+    }
+    document.getElementById('nextSlide').addEventListener('click', function () {
+      nextSlide(); restartSlider();
+    });
+    document.getElementById('prevSlide').addEventListener('click', function () {
+      previousSlide(); restartSlider();
+    });
+    showSlide(0);
+    restartSlider();
+
+    // Automatic current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
