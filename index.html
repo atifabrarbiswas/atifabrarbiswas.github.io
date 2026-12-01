@@ -281,6 +281,15 @@
     .news-text { color: #253246; font-size: 16px; line-height: 1.65; }
 
     /* ---------------- PUBLICATIONS ---------------- */
+    .pub-group-heading {
+      margin: 28px 0 0;
+      padding: 0 0 9px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .pub-group-heading:first-child { margin-top: 8px; }
     .publication-list { border-top: 0; }
     .publication {
       display: grid;
@@ -329,6 +338,10 @@
     .pub-title { margin: 0 0 7px; color: #142d4e; font-size: 18px; font-weight: 700; line-height: 1.45; }
     .pub-authors { margin: 0 0 3px; color: #697586; font-size: 15px; line-height: 1.55; }
     .pub-authors .me { color: var(--accent); }
+    .pub-emails { margin: 5px 0 8px; color: #7b8795; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+    .pub-emails a { color: #687587; }
+    .pub-emails a:hover { color: var(--accent); }
+    .pub-thumb-wrap > a { display: block; width: 100%; height: 100%; }
     .pub-journal { margin: 0 0 9px; color: #87909b; font-size: 14px; font-style: italic; }
     .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pub-button {
@@ -454,14 +467,14 @@
         <div class="side-block">
           <h3>Contact</h3>
           <!-- Replace with your real email address. -->
-          <p><a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></p>
+          <p><a href="mailto:atifabrar11361@gmail.com">atifabrar11361@gmail.com</a></p>
         </div>
         <div class="socials">
           <!-- Replace # with your real Google Scholar and LinkedIn profile links. -->
           <a href="#" aria-label="Google Scholar" title="Google Scholar">GS</a>
           <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
           <a href="https://github.com/atifabrarbiswas" aria-label="GitHub" title="GitHub">GH</a>
-          <a href="mailto:YOUR-EMAIL@example.com" aria-label="Email" title="Email">@</a>
+          <a href="mailto:atifabrar11361@gmail.com" aria-label="Email" title="Email">@</a>
         </div>
       </aside>
 
@@ -528,77 +541,188 @@
       </div>
     </section>
 
-    <!-- SELECTED PUBLICATIONS: duplicate one article block to add another paper. -->
+    <!-- SELECTED PUBLICATIONS: paper cards use images/ thumbnails and papers/ PDFs. -->
     <section class="content-section" id="publications">
       <h2 class="section-heading">Selected Publications</h2>
       <div class="publication-list">
 
+        <h3 class="pub-group-heading">Under Review</h3>
+
+        <!-- Under-review paper 1: SSRN healthcare AI paper -->
         <article class="publication">
           <div class="pub-number">1.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-1.jpg" alt="Publication 1 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-            <div class="pub-thumb-placeholder">Upload<br>publication-1.jpg</div>
+            <a href="images/healthcare-ai-framework.png" target="_blank" rel="noopener" title="View the healthcare AI decision framework">
+              <img class="pub-thumb" src="images/healthcare-ai-framework.png" alt="Healthcare AI implementation decision framework" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>healthcare-ai-framework.png</div>
           </div>
           <div class="pub-details">
-            <span class="pub-meta">Under Review · Journal Name · Year</span>
-            <h3 class="pub-title">Add Your First Research Paper Title Here</h3>
-            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One, Co-author Two</p>
-            <p class="pub-journal">Under Review in Journal Name, Year</p>
+            <span class="pub-meta">Under Review · SSRN Research Paper</span>
+            <h3 class="pub-title">Strategic Assessment of Healthcare Artificial Intelligence Implementation: A Hesitant Probabilistic Decision-Making Approach</h3>
+            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span><sup>a</sup>, Md. Mohibul Islam<sup>b</sup>, Nahiyan Ishmam Nawar<sup>c</sup></p>
+            <p class="pub-emails">
+              <a href="mailto:atifabrar11361@gmail.com">[a] atifabrar11361@gmail.com</a> ·
+              <a href="mailto:mohibul@ipe.ruet.ac.bd">[b] mohibul@ipe.ruet.ac.bd</a> ·
+              <a href="mailto:nahiyanishmamnawar@gmail.com">[c] nahiyanishmamnawar@gmail.com</a>
+            </p>
+            <p class="pub-journal">SSRN · DOI: <a href="https://doi.org/10.2139/ssrn.5995598" target="_blank" rel="noopener">10.2139/ssrn.5995598</a></p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button paper-link" href="papers/publication-1.pdf" target="_blank" rel="noopener">Paper</a>
+              <a class="pub-button paper-link" href="https://doi.org/10.2139/ssrn.5995598" target="_blank" rel="noopener">Paper</a>
             </div>
             <div class="pub-abstract">
-              Add the full abstract of this research paper here. Briefly describe the research problem,
-              objective, methodology, proposed approach, key findings and contribution. This text will
-              appear when a visitor clicks the Abs button.
+              This study examines strategic implementation of artificial intelligence in resource-constrained healthcare systems, using Bangladesh as the motivating context. Eight criteria were identified and assessed through SWOT analysis, and six implementation strategies were evaluated using a two-echelon hesitant probabilistic fuzzy decision-making framework. Criteria weights were calculated using SWARA and expert weights using Maximizing Score Deviation (MSD); the strategy evaluations were aggregated using HPFWA. Specialized Training for AI and IoT was identified as the leading strategy, followed by Diagnostic Enrichment. The rankings were examined through sensitivity analysis and comparisons with other operators.
             </div>
           </div>
         </article>
 
+        <!-- Under-review paper 2: off-grid HRES and energy-driven water treatment -->
         <article class="publication">
           <div class="pub-number">2.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-2.jpg" alt="Publication 2 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-            <div class="pub-thumb-placeholder">Upload<br>publication-2.jpg</div>
+            <a href="images/review-hres-energy-water.png" target="_blank" rel="noopener" title="View the RO-based lead-removal process figure">
+              <img class="pub-thumb" src="images/review-hres-energy-water.png" alt="Conceptual RO-based lead-removal process powered by excess renewable electricity" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>review-hres-energy-water.png</div>
           </div>
           <div class="pub-details">
-            <span class="pub-meta published">Published · Journal Name · Year</span>
-            <h3 class="pub-title">Add Your Second Research Paper Title Here</h3>
-            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One, Co-author Two</p>
-            <p class="pub-journal">Published in Journal Name, Year</p>
+            <span class="pub-meta">Under Review · Manuscript</span>
+            <h3 class="pub-title">Multi-Objective Techno-Economic and Environmental Optimization of an Off-Grid Hybrid Renewable Energy System with Energy-Driven Water Treatment for a Remote Riverine Community in Bangladesh</h3>
+            <p class="pub-authors">Md Iftekhairul Alam Shomel, <span class="me">Atif Abrar Biswas</span>, Shakil Ahmed Khan</p>
+            <p class="pub-journal">Research manuscript · Khidirpur Char, Rajshahi, Bangladesh</p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button paper-link" href="papers/publication-2.pdf" target="_blank" rel="noopener">Paper</a>
             </div>
             <div class="pub-abstract">
-              Add the abstract for your second paper here. The Abstract button opens and closes this
-              description without taking the visitor to another page.
+              Reliable electricity access in remote communities remains challenging due to limited grid feasibility. Hybrid renewable energy systems (HRES) provide a sustainable alternative, but optimal design requires balancing economic, reliability, and environmental objectives while utilizing excess renewable energy. This study develops a validated multi-objective optimization framework for a PV/DG/BESS/Wind Turbine/converter HRES in Khidirpur Char, Bangladesh. An 8760-hour Python energy model was validated against HOMER Pro, followed by NSGA-II and MOPSO optimization of NPC, LCOE, and CO₂ emissions. TOPSIS was employed to identify compromise solutions, while HOMER-dependent and independent search space strategies were investigated to assess their influence on optimal system configurations. Excess electricity was further evaluated for RO-based Pb-contaminated water treatment. The dependent weighting strategy resulted in an identical compromise configuration from both NSGA-II and MOPSO, consisting of 700 kW PV, 200 kW DG, 1754 battery units, and 100 kW converter. Compared with the HOMER benchmark, this configuration reduced NPC from 4.182 million USD to 4.046 million USD and LCOE from 0.3262 to 0.3158 USD/kWh, while improving renewable fraction from 63.28% to 64.07% and reducing annual CO₂ emissions to 178,792 kg/year. Conversely, the independent search space scenario led to cost-oriented system configurations. NSGA-II identified a configuration of 658 kW PV, 170 kW DG, 902 battery units, and 150 kW converter, whereas MOPSO selected 500 kW PV, 190 kW DG, 1297 battery units, and 149 kW converter. These configurations achieved lower LCOE values of 0.235 and 0.257 USD/kWh, respectively; however, renewable fractions decreased to 37.39% and 34.53%, accompanied by increased CO₂ emissions of 189,505 and 204,553 kg/year. These findings demonstrate the inherent trade-off between economic cost reduction and environmental performance in HRES planning. The balanced optimized HRES generated 329,264 kWh/year excess electricity, enabling approximately 131,706 m³/year RO-treated water production and 4.89 kg/year Pb removal. The proposed framework provides a decision-support methodology integrating evolutionary optimization, multi-criteria decision-making, sensitivity assessment, and productive excess energy utilization for sustainable off-grid electrification.
             </div>
           </div>
         </article>
 
+        <!-- Under-review paper 3: integrated forecasting and perishable inventory -->
         <article class="publication">
           <div class="pub-number">3.</div>
           <div class="pub-thumb-wrap">
-            <img class="pub-thumb" src="images/publication-3.jpg" alt="Publication 3 thumbnail" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-            <div class="pub-thumb-placeholder">Upload<br>publication-3.jpg</div>
+            <a href="images/review-perishable-prophet-lstm.png" target="_blank" rel="noopener" title="View the Prophet-LSTM forecasting architecture">
+              <img class="pub-thumb" src="images/review-perishable-prophet-lstm.png" alt="Architecture of the Prophet-LSTM hybrid forecasting model" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>review-perishable-prophet-lstm.png</div>
           </div>
           <div class="pub-details">
-            <span class="pub-meta">Conference Paper · Year</span>
-            <h3 class="pub-title">Add Your Third Research Paper Title Here</h3>
-            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span>, Co-author One</p>
-            <p class="pub-journal">Presented at Conference Name, Year</p>
+            <span class="pub-meta">Under Review · Manuscript</span>
+            <h3 class="pub-title">Integrated Demand Forecasting and Inventory Management Model for Perishable Product</h3>
+            <p class="pub-authors"><span class="me">Atif Abrar Biswas</span><sup>a</sup>, Nahiyan Ishmam Nawar<sup>b</sup>, Md. Mohibul Islam<sup>c</sup></p>
+            <p class="pub-emails"><a href="mailto:atifabrar11361@gmail.com">[a] atifabrar11361@gmail.com</a> · Corresponding author</p>
+            <p class="pub-journal">Research manuscript · Department of Industrial &amp; Production Engineering, RUET</p>
             <div class="pub-actions">
               <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
-              <a class="pub-button paper-link" href="papers/publication-3.pdf" target="_blank" rel="noopener">Paper</a>
             </div>
-            <div class="pub-abstract">Add the abstract or a short summary of your conference paper here.</div>
+            <div class="pub-abstract">
+              Perishable retail products are characterized by short lives and high spoilage risk. These products suffer from significant financial losses from product wastage, unnecessary holding costs, and inadequate inventory decisions by inefficient demand forecasting. This study proposes a framework where a hybrid Prophet–Long Short-Term Memory (LSTM) demand forecasting method is integrated with a constraint-aware modified (s, S) inventory management policy for perishable retail products. The Prophet model captures the linear, seasonal, and holiday-driven components of daily demand. On the other hand, LSTM network captures the nonlinear residuals data. The inventory policy applies four operational constraints: minimum order quantity, supplier delivery capacity, shelf capacity, and per-order budget. The framework is evaluated for bread sales in a retail shop. The hybrid model resulted with a MAPE of 10.87%, RMSE of 3.34 units, and MAE of 2.89 units. It delivered better performance than hybrid STL–XGBoost and SARIMA–LSTM method. The proposed constrained inventory policy provides an enhancement of Return On Investment (ROI) from 25.38% to 29.05%, a complete elimination of product wastage, and a 74.9% drop in holding costs. Sensitivity analyses confirm these improvements are robust to shelf-life variation and demand shocks with ROI remaining stable in the range across all tested conditions and zero wastage maintained throughout.
+            </div>
+          </div>
+        </article>
+
+        <h3 class="pub-group-heading">Conference Proceedings</h3>
+
+        <!-- Conference paper: denim jacket inventory using LSTM -->
+        <article class="publication">
+          <div class="pub-number">4.</div>
+          <div class="pub-thumb-wrap">
+            <a href="images/conference-denim-lstm.jpg" target="_blank" rel="noopener" title="View paper first-page thumbnail">
+              <img class="pub-thumb" src="images/conference-denim-lstm.jpg" alt="First-page thumbnail of the denim jacket LSTM inventory conference paper" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>conference-denim-lstm.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta">Conference Proceedings · 24–25 March 2026</span>
+            <h3 class="pub-title">Optimizing Inventory by Minimizing Holding Costs and Stockout of Raw Materials of Denim Jacket Production Using LSTM Model: A Case Study</h3>
+            <p class="pub-authors">Abu Saleh Ibne Saieef, Shakil Ahmed Khan, Md. Fahad Samit, <span class="me">Atif Abrar Biswas</span>, Md. Zohirul Islam Raihan, Quazi Saadman Hassan</p>
+            <p class="pub-journal">Proceedings of International Conference 2026 · 24–25 March 2026</p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button paper-link" href="papers/denim-inventory-lstm-2026.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              This case study explores the application of an AI-based Long Short-Term Memory (LSTM) model to optimize inventory management in denim jacket production. In the ready-made garments industry, particularly in denim manufacturing, production lines often face challenges such as raw material shortages and excessive inventory holding costs. Traditional forecasting methods, including Exponential Smoothing, often fall short in managing volatile and uncertain demand, resulting in either stockouts that disrupt production or overstocking that escalates costs. To address these limitations, this study proposes a data-driven forecasting approach using LSTM neural networks. The model leverages historical production data to forecast short-term raw material demand and align inventory levels with actual production needs. By integrating LSTM-based forecasting with Economic Order Quantity (EOQ) strategies, the proposed method ensures efficient inventory planning and minimizes disruptions in the supply chain. The case study was implemented with real production data from a denim jacket line collected and analyzed. Comparative analysis demonstrated that the LSTM model produced more accurate forecasts than traditional methods, enabling better decision-making in material procurement and reducing the risks of both shortages and surplus inventory. Moreover, the model's ability to learn from patterns in time-series data provided a dynamic and responsive solution tailored to the operational context of apparel manufacturing. The results emphasize the potential of AI-driven forecasting in enhancing supply chain resilience, reducing operational inefficiencies, and supporting timely production. This research highlights the practical value of LSTM in modern inventory optimization and offers a foundation for future AI integration in garment industry operations.
+            </div>
+          </div>
+        </article>
+
+        <!-- Conference paper: forecasting and inventory in electronics -->
+        <article class="publication">
+          <div class="pub-number">5.</div>
+          <div class="pub-thumb-wrap">
+            <a href="images/conference-forecasting-inventory.jpg" target="_blank" rel="noopener" title="View forecasting and inventory methodology framework">
+              <img class="pub-thumb" src="images/conference-forecasting-inventory.jpg" alt="Systematic forecasting evaluation and inventory integration framework" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>conference-forecasting-inventory.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta published">Published · SciEn Conference Series: Engineering · 2025</span>
+            <h3 class="pub-title">Comparative Analysis of Forecasting Methods and Integration with Inventory Models for Efficient Demand Management in the Electronics Sector</h3>
+            <p class="pub-authors">Md. Ashaduzzaman, Shakil Ahmed Khan, Nahiyan Ishmam Nawar, <span class="me">Atif Abrar Biswas</span>, Md. Limonur Rahman Lingkon, Md. Sanowar Hossain</p>
+            <p class="pub-journal">Proceedings of the 8th International Conference on Mechanical, Industrial and Energy Engineering · SciEn Conference Series: Engineering, Vol. 3, 2025, pp. 627–632 · DOI: <a href="https://doi.org/10.38032/scse.2025.3.158" target="_blank" rel="noopener">10.38032/scse.2025.3.158</a></p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button paper-link" href="papers/comparative-forecasting-inventory-2025.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              This paper compares Simple Moving Average, Simple Exponential Smoothing, and Linear Regression for forecasting demand using sales data from an electronics retailer. Forecast accuracy is evaluated with MAD, MSE, MFE, and MAPE. The selected forecasting output is then integrated with an inventory model based on instantaneous replenishment without shortages. Sensitivity analysis examines how changes in ordering and carrying costs affect total inventory cost, highlighting the importance of choosing a suitable forecasting method for effective inventory management.
+            </div>
+          </div>
+        </article>
+
+        <!-- Conference paper: solar power bank design -->
+        <article class="publication">
+          <div class="pub-number">6.</div>
+          <div class="pub-thumb-wrap">
+            <a href="images/conference-solar-powerbank.jpg" target="_blank" rel="noopener" title="View the 3D solar power bank model">
+              <img class="pub-thumb" src="images/conference-solar-powerbank.jpg" alt="3D CAD model of the proposed solar power bank" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>conference-solar-powerbank.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta published">Published · 7th Bangladesh Conference on IEOM · 2024</span>
+            <h3 class="pub-title">Integrating Renewable Energy and Customer Insights: A Systematic Approach to Solar Power Bank Design</h3>
+            <p class="pub-authors">Shakil Ahmed Khan, Md. Ashaduzzaman, <span class="me">Atif Abrar Biswas</span>, Nahiyan Ishmam Nawar, Md. Ariful Haque, Shahed Mahmud</p>
+            <p class="pub-journal">Proceedings of the International Conference on Industrial Engineering and Operations Management · 7th Bangladesh Conference, 21–22 December 2024 · DOI: <a href="https://doi.org/10.46254/BA07.20240280" target="_blank" rel="noopener">10.46254/BA07.20240280</a></p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button paper-link" href="papers/solar-power-bank-design-2024.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              This study proposes a solar power bank design informed by customer needs and preferences. Survey responses are translated into product requirements using the Kano Model and Quality Function Deployment (QFD), followed by functional modelling and a SolidWorks CAD design. The study also applies the Digital Logic Method for material selection and reports stress and displacement analyses of the proposed design. The work integrates renewable solar charging with conventional power-bank functionality.
+            </div>
+          </div>
+        </article>
+
+        <!-- Conference paper: AI/ML in pharmaceutical sector -->
+        <article class="publication">
+          <div class="pub-number">7.</div>
+          <div class="pub-thumb-wrap">
+            <a href="images/conference-pharma-ai.jpg" target="_blank" rel="noopener" title="View paper first-page thumbnail">
+              <img class="pub-thumb" src="images/conference-pharma-ai.jpg" alt="First-page thumbnail of the AI and machine learning pharmaceutical strategy paper" onerror="this.style.display='none'; this.closest('.pub-thumb-wrap').querySelector('.pub-thumb-placeholder').classList.add('show');">
+            </a>
+            <div class="pub-thumb-placeholder">Upload<br>conference-pharma-ai.jpg</div>
+          </div>
+          <div class="pub-details">
+            <span class="pub-meta published">Published · 7th Bangladesh Conference on IEOM · 2024</span>
+            <h3 class="pub-title">Strategic Implementation of Artificial Intelligence and Machine Learning in the Pharmaceutical Sector: A Dual Hesitant Fuzzy Group Decision Making Approach</h3>
+            <p class="pub-authors">Md. Ashaduzzaman, Nahiyan Ishmam Nawar, Shakil Ahmed Khan, <span class="me">Atif Abrar Biswas</span>, Md. Mohibul Islam</p>
+            <p class="pub-journal">Proceedings of the International Conference on Industrial Engineering and Operations Management · 7th Bangladesh Conference, 21–22 December 2024 · DOI: <a href="https://doi.org/10.46254/BA07.20240185" target="_blank" rel="noopener">10.46254/BA07.20240185</a></p>
+            <div class="pub-actions">
+              <button class="pub-button abstract-toggle" type="button" aria-expanded="false">Abs</button>
+              <a class="pub-button paper-link" href="papers/ai-ml-pharmaceutical-sector-2024.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+            <div class="pub-abstract">
+              This study develops a strategy-prioritization framework for implementing Artificial Intelligence and Machine Learning in Bangladesh’s pharmaceutical sector. Eight strategies are evaluated against eight criteria using feedback from eight industry experts represented as Dual Hesitant Fuzzy Elements (DHFEs). The expert assessments are aggregated using the Dual Hesitant Fuzzy Heronian Mean (DHFHM), and strategies are ranked by their resulting scores. Sensitivity analysis is used to examine the robustness of the rankings.
+            </div>
           </div>
         </article>
 
       </div>
-      <a class="see-all" href="#publications">See all publications →</a>
     </section>
 
     <section class="content-section" id="research">
