@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic, research and professional portfolio of Atif Abrar Biswas.">
+  <meta name="description" content="Academic, research, projects and professional portfolio of Atif Abrar Biswas, Industrial & Production Engineering graduate from RUET.">
   <meta name="author" content="Atif Abrar Biswas">
   <meta name="theme-color" content="#ffffff">
-  <title>Atif Abrar Biswas | Academic Portfolio</title>
+  <title>Atif Abrar Biswas | Academic &amp; Research Portfolio</title>
 
   <style>
     :root {
@@ -479,6 +479,74 @@
       .pub-thumb-wrap { width: 72px; height: 68px; }
       .news-row { grid-template-columns: 1fr; gap: 2px; }
     }
+
+
+    /* ---------------- PROFILE LINKS ---------------- */
+    .profile-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 20px 0 0; }
+    .profile-links a { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--navy); background: #fff; font-size: 12px; font-weight: 600; }
+    .profile-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+    .section-intro { margin: 0 0 18px; color: #687587; }
+
+    /* ---------------- RESEARCH PROFILE ---------------- */
+    .research-intro { max-width: 1050px; color: #465467; line-height: 1.85; }
+    .research-intro p { margin: 0 0 22px; }
+    .subsection-heading { margin: 34px 0 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 21px; }
+    .research-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .research-card { padding: 22px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: #fafafa; }
+    .research-card h3 { margin: 13px 0 9px; color: var(--navy); font-size: 18px; line-height: 1.45; }
+    .research-card p { margin: 0 0 13px; color: #536174; font-size: 14px; line-height: 1.75; }
+    .research-status { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .research-status.review { background: #e5f4f7; color: #176477; }
+    .research-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
+    .research-tags span { padding: 4px 8px; border-radius: 4px; background: #eef1f4; color: #526174; font-size: 11px; }
+    .research-card .research-links { margin: 10px 0 0; }
+    .interest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .interest-card { min-height: 200px; padding: 23px; border: 1px solid var(--line); border-radius: 9px; background: #fff; box-shadow: 0 3px 12px rgba(25,45,70,.035); }
+    .interest-icon { display: inline-flex; width: 37px; height: 37px; align-items: center; justify-content: center; border-radius: 9px; background: #eff3f8; color: var(--accent); font-size: 18px; font-weight: 700; }
+    .interest-card h4 { margin: 17px 0 8px; color: var(--navy); font-size: 16px; line-height: 1.45; }
+    .interest-card p { margin: 0; color: #697586; font-size: 13px; line-height: 1.7; }
+    .research-timeline { position: relative; margin: 20px 0 0 11px; padding-left: 28px; border-left: 2px solid #e0e4e8; }
+    .timeline-item { position: relative; padding: 0 0 25px; }
+    .timeline-item::before { content: ""; position: absolute; left: -37px; top: 4px; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .timeline-date { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .timeline-item h4 { margin: 4px 0 5px; color: var(--navy); font-size: 17px; }
+    .timeline-item p { margin: 0; color: #687587; font-size: 14px; line-height: 1.75; }
+
+    /* ---------------- FEATURED PROJECTS ---------------- */
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project-card, .hobby-card { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .project-image-wrap, .hobby-image-wrap { position: relative; height: 215px; overflow: hidden; display: grid; place-items: center; background: #eef1f4; }
+    .project-image-wrap img, .hobby-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-placeholder { display: none; width: 100%; height: 100%; padding: 18px; place-items: center; text-align: center; color: #687587; font-size: 13px; line-height: 1.65; background: linear-gradient(135deg,#eef2f6,#e4eaf0); }
+    .media-placeholder.show { display: grid; }
+    .project-content, .hobby-content { padding: 19px 21px 22px; }
+    .project-content h3, .hobby-content h3 { margin: 0 0 5px; color: var(--navy); font-size: 18px; line-height: 1.45; }
+    .project-subtitle { margin: 0 0 12px; color: #788392; font-size: 14px; font-style: italic; }
+    .project-content p:not(.project-subtitle) { color: #536174; font-size: 14px; line-height: 1.75; }
+    .project-tools { margin: 14px 0 0; font-size: 13px !important; }
+    .hobby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .hobby-content p { margin: 5px 0 0; color: #687587; font-size: 14px; }
+
+    /* ---------------- ACHIEVEMENTS ---------------- */
+    .achievement-list { border-top: 1px solid var(--line); }
+    .achievement-item { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 16px; padding: 16px 8px; border-bottom: 1px solid #e9ebee; }
+    .achievement-year { color: var(--muted); font-size: 14px; }
+    .achievement-item h3 { margin: 0 0 4px; color: var(--navy); font-size: 16px; }
+    .achievement-item p { margin: 0; color: #687587; font-size: 14px; }
+
+    @media (max-width: 1000px) {
+      .interest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 13px; }
+      .brand { min-width: 190px; font-size: 19px; }
+    }
+    @media (max-width: 760px) {
+      .research-card-grid, .project-grid, .hobby-grid { grid-template-columns: 1fr; }
+      .interest-grid { grid-template-columns: 1fr; }
+      .achievement-item { grid-template-columns: 72px minmax(0,1fr); gap: 10px; }
+      .research-card { padding: 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -499,8 +567,9 @@
         <li><a href="#publications">Publications</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#affiliations">Affiliations</a></li>
         <li><a href="#awards">Awards</a></li>
-        <li><a href="#projects">Project</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#hobbies">Hobbies</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#cv">CV</a></li>
@@ -521,45 +590,45 @@
 
         <div class="side-block">
           <h3>Location</h3>
-          <p>Bangladesh</p>
+          <p>Khilgaon, Dhaka, Bangladesh</p>
         </div>
         <div class="side-block">
           <h3>Contact</h3>
-          <!-- Replace with your real email address. -->
           <p><a href="mailto:atifabrar11361@gmail.com">atifabrar11361@gmail.com</a></p>
+          <p><a href="tel:+8801569126774">+880 1569-126774</a></p>
         </div>
-        <div class="socials">
-          <!-- Replace # with your real Google Scholar and LinkedIn profile links. -->
-          <a href="#" aria-label="Google Scholar" title="Google Scholar">GS</a>
-          <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
-          <a href="https://github.com/atifabrarbiswas" aria-label="GitHub" title="GitHub">GH</a>
-          <a href="mailto:atifabrar11361@gmail.com" aria-label="Email" title="Email">@</a>
+        <div class="profile-links" aria-label="Professional profiles">
+          <a href="https://scholar.google.com/citations?user=qz05SgUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/atif-abrar-biswas-520b6a316/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/atifabrarbiswas" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:atifabrar11361@gmail.com">Email</a>
+          <a href="https://atifabrarbiswas.github.io/#about" target="_blank" rel="noopener">Portfolio</a>
         </div>
       </aside>
 
       <div class="intro">
         <h1>Atif Abrar Biswas</h1>
-        <p class="intro-subtitle">IPE Graduate, RUET | Operations Research | Mathematical Optimization | Machine Learning</p>
+        <p class="intro-subtitle">Industrial &amp; Production Engineering Graduate, RUET | Operations Research | Mathematical Optimization | Machine Learning</p>
         <p>
-          Welcome to my academic and research portfolio. I have an academic background in
-          <strong>Industrial &amp; Production Engineering</strong> at
+          I am an Industrial &amp; Production Engineering graduate from
           <strong>Rajshahi University of Engineering &amp; Technology (RUET)</strong>, Bangladesh.
-          This website presents my academic interests, research activities, publications,
-          projects, achievements and professional development.
+          I completed my B.Sc. in July 2026 with a <strong>CGPA of 3.56/4.00</strong>.
+          My academic and practical interests centre on operations, engineering analytics,
+          product design, and evidence-based industrial decision-making.
         </p>
         <p>
-          My research interests focus on <strong>Operations Research</strong> and
-          <strong>AI-driven decision-making</strong>, particularly the integration of
-          mathematical optimization, machine learning and intelligent computational methods
-          to address engineering and industrial problems. My broader interests include
-          multi-objective optimization, scheduling, supply chain management, inventory
-          management and natural language processing.
+          My research interests lie at the intersection of <strong>Operations Research,
+          Mathematical Optimization, and Artificial Intelligence</strong>. I work with
+          multi-criteria decision-making, hesitant fuzzy methods, demand forecasting,
+          inventory management, and multi-objective optimization to address engineering,
+          healthcare, manufacturing, and supply-chain problems.
         </p>
         <p>
-          I am interested in developing data-driven optimization and decision-support
-          frameworks that combine predictive and prescriptive analytics for applications
-          in manufacturing, supply chains and sustainable industrial systems.
-          Please explore the sections below to learn more about my work.
+          My research experience includes decision-support frameworks for healthcare AI
+          implementation, hybrid renewable-energy system optimization, and integrated
+          demand forecasting and inventory management for perishable products. I also have
+          practical exposure to FMCG production and quality operations through training at
+          Square Toiletries Limited, alongside student leadership and CAD training at RUET.
         </p>
       </div>
     </section>
@@ -586,21 +655,12 @@
     <!-- NEWS: replace these sample lines with real dates and updates. -->
     <section class="content-section" id="news">
       <h2 class="section-heading">News</h2>
-      <div class="news-row">
-        <div class="news-date">Month Year</div>
-        <div class="news-text">Add your latest research submission, publication, award or academic update here.</div>
-      </div>
-      <div class="news-row">
-        <div class="news-date">Month Year</div>
-        <div class="news-text">Add another important academic or professional update here.</div>
-      </div>
-      <div class="news-row">
-        <div class="news-date">Month Year</div>
-        <div class="news-text">Mention a conference presentation, competition result, training or achievement here.</div>
-      </div>
+      <div class="news-row"><div class="news-date">2026</div><div class="news-text">Developing research manuscripts on healthcare AI strategy assessment, hybrid renewable-energy system optimization, and integrated forecasting and inventory management.</div></div>
+      <div class="news-row"><div class="news-date">October 2025</div><div class="news-text">Team SynerChain placed 21st–27th in the BIHRM Supply Chain Research Challenge 5.0 and received an 80% ACSCP™ certification scholarship.</div></div>
+      <div class="news-row"><div class="news-date">May 2025</div><div class="news-text">Team RUET-0105-25 won the 2025 ISCEA Prize Global Supply Chain Case Competition, earning a 70% CSCA certification scholarship.</div></div>
+      <div class="news-row"><div class="news-date">December 2024</div><div class="news-text">Presented research at the 7th Bangladesh IEOM Conference and 6th ICMMIE Conference; secured 1st place in the IEOM Supply Chain &amp; Logistics Competition.</div></div>
     </section>
 
-    <!-- SELECTED PUBLICATIONS: paper cards use images/ thumbnails and papers/ PDFs. -->
     <section class="content-section" id="publications">
       <h2 class="section-heading">Selected Publications</h2>
       <div class="publication-list">
@@ -786,20 +846,76 @@
 
     <section class="content-section" id="research">
       <h2 class="section-heading">Research</h2>
-      <div class="simple-entry">
-        <h3>Research Area One</h3>
-        <p>Describe your research topic, problem, methods and current progress.</p>
+      <div class="research-intro">
+        <p>
+          My research focuses on applying optimization, intelligent computational methods,
+          and uncertainty-aware decision models to complex engineering and management
+          problems. I am particularly interested in connecting predictive models with
+          practical decision-support and resource-allocation frameworks.
+        </p>
       </div>
-      <div class="simple-entry">
-        <h3>Research Area Two</h3>
-        <p>Describe another research interest or ongoing research activity.</p>
+
+      <h3 class="subsection-heading">Ongoing Research &amp; Manuscripts</h3>
+      <div class="research-card-grid">
+        <article class="research-card">
+          <span class="research-status review">Under Review · Research Manuscript</span>
+          <h3>Strategic Assessment of Healthcare Artificial Intelligence Implementation: A Hesitant Probabilistic Decision-Making Approach</h3>
+          <p>
+            Develops a hesitant probabilistic fuzzy group decision-making framework to
+            assess and prioritize strategies for artificial intelligence implementation in
+            healthcare. SWARA is used for criteria weighting and MSD for expert weighting,
+            with fuzzy aggregation supporting the evaluation of expert judgments.
+          </p>
+          <div class="research-tags"><span>Hesitant Probabilistic Fuzzy Sets</span><span>SWARA</span><span>MSD</span><span>MCDM</span></div>
+          <p class="research-links"><a href="https://doi.org/10.2139/ssrn.5995598" target="_blank" rel="noopener">SSRN record / DOI</a></p>
+        </article>
+
+        <article class="research-card">
+          <span class="research-status review">Under Review · Research Manuscript</span>
+          <h3>Multi-Objective Techno-Economic and Environmental Optimization of an Off-Grid Hybrid Renewable Energy System with Energy-Driven Water Treatment for a Remote Riverine Community in Bangladesh</h3>
+          <p>
+            Studies an off-grid hybrid renewable-energy system for Khidirpur Char,
+            Rajshahi. The framework combines HOMER Pro benchmarking with an 8760-hour
+            Python energy model, NSGA-II, MOPSO, and CRITIC–TOPSIS, and evaluates the use
+            of excess renewable electricity for reverse-osmosis water treatment.
+          </p>
+          <div class="research-tags"><span>HOMER Pro</span><span>NSGA-II</span><span>MOPSO</span><span>CRITIC–TOPSIS</span></div>
+        </article>
+
+        <article class="research-card">
+          <span class="research-status review">Under Review · Research Manuscript</span>
+          <h3>Integrated Demand Forecasting and Inventory Management Model for Perishable Product</h3>
+          <p>
+            Integrates a hybrid Prophet–LSTM demand forecasting model with a modified
+            (s, S) inventory policy. The framework considers minimum order quantity,
+            supplier capacity, shelf capacity, and per-order budget constraints to reduce
+            product wastage and stockouts in retail operations.
+          </p>
+          <div class="research-tags"><span>Prophet</span><span>LSTM</span><span>Inventory Optimization</span><span>Sensitivity Analysis</span></div>
+        </article>
+      </div>
+
+      <h3 class="subsection-heading">Research Interests</h3>
+      <div class="interest-grid">
+        <article class="interest-card"><span class="interest-icon">∑</span><h4>Operations Research &amp; Optimization</h4><p>Mathematical programming, multi-objective optimization, combinatorial optimization, scheduling, and resource allocation.</p></article>
+        <article class="interest-card"><span class="interest-icon">◈</span><h4>Fuzzy Decision-Making &amp; MCDM</h4><p>Hesitant and probabilistic fuzzy sets, expert evaluation, criteria weighting, aggregation operators, and strategy prioritization.</p></article>
+        <article class="interest-card"><span class="interest-icon">⌁</span><h4>Machine Learning &amp; Forecasting</h4><p>Hybrid forecasting, time-series modelling, neural networks, predictive analytics, and data-driven decision support.</p></article>
+        <article class="interest-card"><span class="interest-icon">▦</span><h4>Supply Chain &amp; Inventory Systems</h4><p>Demand forecasting, inventory control, replenishment policies, supply-chain performance, and operational resilience.</p></article>
+        <article class="interest-card"><span class="interest-icon">☀</span><h4>Sustainable Energy Systems</h4><p>Hybrid renewable-energy system sizing, techno-economic assessment, energy reliability, and environmental optimization.</p></article>
+        <article class="interest-card"><span class="interest-icon">AI</span><h4>AI Applications &amp; Decision Support</h4><p>Artificial intelligence implementation, NLP, customer-feedback analytics, and intelligent frameworks for engineering applications.</p></article>
+      </div>
+
+      <h3 class="subsection-heading">Research Journey</h3>
+      <div class="research-timeline">
+        <article class="timeline-item"><span class="timeline-date">2024</span><h4>Conference Research and Presentation</h4><p>Presented research work at the 7th Bangladesh IEOM Conference and the 6th ICMMIE Conference in Rajshahi, and received 1st place in the IEOM Supply Chain &amp; Logistics Competition.</p></article>
+        <article class="timeline-item"><span class="timeline-date">2025</span><h4>Research Development and Case Competitions</h4><p>Contributed to research on forecasting, inventory management, renewable-energy product design, and AI/ML strategy assessment. Participated in the ISCEA Prize Global Supply Chain Case Competition and BIHRM Supply Chain Research Challenge.</p></article>
+        <article class="timeline-item"><span class="timeline-date">2026</span><h4>Advanced Modelling and Manuscript Development</h4><p>Developed research manuscripts on healthcare AI strategy assessment, off-grid hybrid renewable-energy optimization, and Prophet–LSTM-based perishable-product inventory management.</p></article>
       </div>
     </section>
 
     <section class="content-section" id="experience">
-      <h2 class="section-heading">Professional Experiences</h2>
+      <h2 class="section-heading">Professional Experience</h2>
       <div class="experience-grid">
-
         <article class="experience-card">
           <div class="experience-image-wrap">
             <img src="images/square-toiletries.jpg"
@@ -842,45 +958,138 @@
             </ul>
           </div>
         </article>
+      </div>
+    </section>
 
+    <section class="content-section" id="affiliations">
+      <h2 class="section-heading">Leadership &amp; Affiliations</h2>
+      <p class="section-intro">Student leadership, technical training, and voluntary engagement through university and community organizations.</p>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <div class="experience-image-wrap">
+            <img src="images/scad-event.jpg"
+                 alt="Atif Abrar Biswas at a Society of Computer Aided Design RUET event"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="experience-image-fallback">
+              Upload your SCAD event or activity photo as<br>
+              <strong>images/scad-event.jpg</strong>
+            </div>
+          </div>
+          <div class="experience-content">
+            <span class="experience-meta">Student Leadership · RUET</span>
+            <h3>Society of Computer Aided Design (SCADR), RUET</h3>
+            <p class="experience-role">Event Management Secretary · CAD Trainer</p>
+            <ul>
+              <li>Served as Event Management Secretary, supporting the planning, coordination, and execution of organizational events and activities.</li>
+              <li>Worked with fellow members to coordinate event-related tasks and facilitate smooth program delivery.</li>
+              <li>Contributed as a CAD Trainer, helping students develop foundational computer-aided design skills.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-image-wrap">
+            <img src="images/ruet-ipe-club.jpg"
+                 alt="Atif Abrar Biswas participating in RUET IPE Club activities"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="experience-image-fallback">
+              Upload your RUET IPE Club photo as<br>
+              <strong>images/ruet-ipe-club.jpg</strong>
+            </div>
+          </div>
+          <div class="experience-content">
+            <span class="experience-meta">2022–2023 · Executive Member</span>
+            <h3>RUET IPE Club</h3>
+            <p class="experience-role">Executive Member · Rajshahi, Bangladesh</p>
+            <ul>
+              <li>Organized events and activities related to the club.</li>
+              <li>Maintained communication and connections with club members.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-image-wrap">
+            <img src="images/nobojagoron-foundation.jpg"
+                 alt="Atif Abrar Biswas participating in Nobojagoron Foundation community activities"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="experience-image-fallback">
+              Upload your Nobojagoron Foundation photo as<br>
+              <strong>images/nobojagoron-foundation.jpg</strong>
+            </div>
+          </div>
+          <div class="experience-content">
+            <span class="experience-meta">2025–Present · Executive Member</span>
+            <h3>Nobojagoron Foundation</h3>
+            <p class="experience-role">Youth Voluntary Organization · Rajshahi University</p>
+            <ul>
+              <li>Contribute to community development initiatives through a youth voluntary organization.</li>
+              <li>Support educational activities for underprivileged children in the Rajshahi area.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="content-section" id="awards">
       <h2 class="section-heading">Awards &amp; Achievements</h2>
-      <div class="simple-entry">
-        <h3>Add Award or Achievement</h3>
-        <p>Competition or award name · Awarding organization · Year</p>
+      <div class="achievement-list">
+        <article class="achievement-item"><span class="achievement-year">2025</span><div><h3>ISCEA Prize Global Supply Chain Case Competition</h3><p>Team RUET-0105-25 · Awarded a 70% scholarship for the CSCA certification.</p></div></article>
+        <article class="achievement-item"><span class="achievement-year">2025</span><div><h3>BIHRM Supply Chain Research Challenge 5.0</h3><p>Team SynerChain placed 21st–27th and received an 80% scholarship for the ACSCP™ certification.</p></div></article>
+        <article class="achievement-item"><span class="achievement-year">2024</span><div><h3>IEOM Supply Chain &amp; Logistics Competition</h3><p>Secured 1st place among university teams across Bangladesh.</p></div></article>
       </div>
     </section>
 
     <section class="content-section" id="projects">
-      <h2 class="section-heading">Projects</h2>
-      <div class="simple-entry">
-        <h3>Add Project Title</h3>
-        <p>Write a short description of the project, tools used and outcome.</p>
+      <h2 class="section-heading">Featured Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-image-wrap">
+            <img src="images/project-solar-powerbank.jpg" alt="3D design of solar-powered power bank" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="media-placeholder">Upload your Solar Power Bank project image as<br><strong>images/project-solar-powerbank.jpg</strong></div>
+          </div>
+          <div class="project-content"><h3>01. Solar Power Bank</h3><p class="project-subtitle">Dual-Mode Renewable Energy Charging System</p><p>Developed a portable solar power bank supporting both solar and AC charging. Applied customer-oriented product design techniques to identify user requirements, select suitable materials, and evaluate structural feasibility through CAD modelling and stress analysis.</p><p class="project-tools"><strong>Tools:</strong> SolidWorks, Kano Model, QFD, Digital Logic Method</p></div>
+        </article>
+        <article class="project-card">
+          <div class="project-image-wrap">
+            <img src="images/project-rain-shield.jpg" alt="Arduino-based automatic rain shield for laundry" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="media-placeholder">Upload your Smart Rain Shield project image as<br><strong>images/project-rain-shield.jpg</strong></div>
+          </div>
+          <div class="project-content"><h3>02. Smart Rain Shield for Laundry</h3><p class="project-subtitle">Arduino-Based Automated Rain Protection System</p><p>Developed an automated laundry protection prototype using Arduino Uno to reduce manual intervention and protect clothes from unexpected weather conditions through an automatic rain-cover mechanism.</p><p class="project-tools"><strong>Tools:</strong> Arduino Uno, Embedded Electronics, Prototyping</p></div>
+        </article>
+        <article class="project-card">
+          <div class="project-image-wrap">
+            <img src="images/project-mobile-charger.jpg" alt="Transformer-based mobile phone charger circuit" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="media-placeholder">Upload your Mobile Phone Charger project image as<br><strong>images/project-mobile-charger.jpg</strong></div>
+          </div>
+          <div class="project-content"><h3>03. Mobile Phone Charger</h3><p class="project-subtitle">Transformer-Based Electrical Charging System</p><p>Built a basic mobile phone charger using transformers and electronic circuits as part of the Electrical Engineering Laboratory course, gaining practical experience in fundamental electrical circuit applications.</p><p class="project-tools"><strong>Tools:</strong> Transformer, Basic Electrical Circuits</p></div>
+        </article>
       </div>
     </section>
 
     <section class="content-section" id="hobbies">
-      <h2 class="section-heading">Hobbies</h2>
-      <div class="tag-list">
-        <span class="tag">Add your hobby</span>
-        <span class="tag">Add another interest</span>
+      <h2 class="section-heading">Hobbies &amp; Personal Interests</h2>
+      <div class="hobby-grid">
+        <article class="hobby-card">
+          <div class="hobby-image-wrap"><img src="images/hobby-traveling.jpg" alt="Travel photography" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"><div class="media-placeholder">Add a travel photo as<br><strong>images/hobby-traveling.jpg</strong></div></div>
+          <div class="hobby-content"><h3>Traveling</h3><p>Exploring new places, landscapes, cultures, and experiences.</p></div>
+        </article>
+        <article class="hobby-card">
+          <div class="hobby-image-wrap"><img src="images/hobby-gardening.jpg" alt="Gardening and plants" onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"><div class="media-placeholder">Add a gardening photo as<br><strong>images/hobby-gardening.jpg</strong></div></div>
+          <div class="hobby-content"><h3>Gardening</h3><p>Enjoying plant care, greenery, and spending time with nature.</p></div>
+        </article>
       </div>
     </section>
 
     <section class="content-section" id="certifications">
-      <h2 class="section-heading">Certifications</h2>
-      <div class="simple-entry">
-        <h3>Add Certification Name</h3>
-        <p>Issuing organization · Year</p>
-      </div>
+      <h2 class="section-heading">Certifications &amp; Professional Development</h2>
+      <div class="simple-entry"><h3>Research Poster Presentation Competition, RUET</h3><p>Participation · 1 September 2025</p></div>
+      <div class="simple-entry"><h3>Industrial Visit to Sirajganj Power Plant (NWPGCL)</h3><p>Organized by IEEE RUET · 7 August 2025</p></div>
     </section>
 
     <section class="content-section" id="cv">
       <h2 class="section-heading">Curriculum Vitae</h2>
-      <p>You can view or download my CV using the link below.</p>
+      <p>For a detailed overview of my academic background, research, projects, and experience, please view or download my CV.</p>
       <a class="cv-link" href="Atif_Abrar_Biswas_CV.pdf" target="_blank" rel="noopener">View / Download CV</a>
     </section>
   </main>
