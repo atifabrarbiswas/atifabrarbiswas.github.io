@@ -376,6 +376,62 @@
     .simple-entry { padding: 15px 0; border-bottom: 1px solid #e9ebee; }
     .simple-entry h3 { margin: 0 0 4px; color: var(--navy); font-size: 17px; }
     .simple-entry p { margin: 0; color: #687587; font-size: 15px; }
+
+    /* ---------------- PROFESSIONAL EXPERIENCES ---------------- */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .experience-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .experience-image-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #eef1f4;
+    }
+    .experience-image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .experience-image-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      place-items: center;
+      text-align: center;
+      color: #687587;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .experience-image-fallback.show { display: grid; }
+    .experience-content { padding: 19px 21px 22px; }
+    .experience-meta {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .experience-content h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .experience-role { margin: 0 0 12px; color: #788392; font-size: 14px; }
+    .experience-content ul { margin: 0; padding-left: 19px; color: #4d5968; font-size: 14px; line-height: 1.75; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
     .tag { display: inline-block; padding: 5px 11px; border: 1px solid var(--line); border-radius: 5px; background: #fafafa; color: #526174; font-size: 14px; }
     .cv-link { display: inline-block; padding: 7px 15px; border: 1px solid #cdd2d8; border-radius: 4px; color: var(--navy); }
@@ -415,6 +471,8 @@
       .pub-journal { font-size: 13px; }
       .pub-meta { font-size: 11px; }
       .pub-abstract { font-size: 13px; padding: 10px 12px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience-image-wrap { height: 205px; }
     }
     @media (max-width: 420px) {
       .publication { grid-template-columns: 22px 72px minmax(0, 1fr); gap: 8px; }
@@ -440,6 +498,7 @@
         <li><a class="active" href="#about">About</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#awards">Awards</a></li>
         <li><a href="#projects">Project</a></li>
         <li><a href="#hobbies">Hobbies</a></li>
@@ -737,6 +796,56 @@
       </div>
     </section>
 
+    <section class="content-section" id="experience">
+      <h2 class="section-heading">Professional Experiences</h2>
+      <div class="experience-grid">
+
+        <article class="experience-card">
+          <div class="experience-image-wrap">
+            <img src="images/square-toiletries.jpg"
+                 alt="Atif Abrar Biswas during trainee experience at Square Toiletries Limited"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="experience-image-fallback">
+              Upload your Square Toiletries photo as<br>
+              <strong>images/square-toiletries.jpg</strong>
+            </div>
+          </div>
+          <div class="experience-content">
+            <span class="experience-meta">March 2025 · Trainee</span>
+            <h3>Square Toiletries Limited</h3>
+            <p class="experience-role">Professional Training · FMCG Manufacturing</p>
+            <ul>
+              <li>Completed a structured trainee program, gaining hands-on experience in FMCG operations and quality-focused work practices.</li>
+              <li>Assisted in daily production, quality checks, and process coordination while following company standards and safety protocols.</li>
+              <li>Developed practical skills in teamwork, documentation, and problem-solving while supporting cross-functional departments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-image-wrap">
+            <img src="images/north-south-power.jpg"
+                 alt="Atif Abrar Biswas during an industry visit to North South Power Company Limited"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
+            <div class="experience-image-fallback">
+              Upload your North South Power visit photo as<br>
+              <strong>images/north-south-power.jpg</strong>
+            </div>
+          </div>
+          <div class="experience-content">
+            <span class="experience-meta">6 August 2025 · Industry Visit</span>
+            <h3>North South Power Company Limited</h3>
+            <p class="experience-role">Industrial Visit · Power Generation</p>
+            <ul>
+              <li>Visited the power generation facility to observe real-world power generation operations.</li>
+              <li>Gained practical exposure to industrial processes, operational workflows, and energy management.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
     <section class="content-section" id="awards">
       <h2 class="section-heading">Awards &amp; Achievements</h2>
       <div class="simple-entry">
@@ -745,93 +854,13 @@
       </div>
     </section>
 
-   
-<section id="projects" class="content-section">
-  <h2>Featured Projects</h2>
-
-  <div class="project-grid">
-
-    <!-- Project 01 -->
-    <article class="project-card">
-      <div class="project-image">
-        <img src="images/project-solar-powerbank.jpg"
-             alt="3D design of solar powered power bank">
+    <section class="content-section" id="projects">
+      <h2 class="section-heading">Projects</h2>
+      <div class="simple-entry">
+        <h3>Add Project Title</h3>
+        <p>Write a short description of the project, tools used and outcome.</p>
       </div>
-
-      <h3>01. Solar Power Bank</h3>
-      <p class="project-subtitle">
-        Dual-Mode Renewable Energy Charging System
-      </p>
-
-      <p>
-        Developed a portable solar power bank supporting both
-        solar and AC charging. Applied customer-oriented product
-        design techniques to identify user requirements, select
-        suitable materials, and evaluate the product's structural
-        feasibility through CAD modelling and stress analysis.
-      </p>
-
-      <p class="project-tools">
-        <strong>Tools:</strong> SolidWorks, Kano Model, QFD,
-        Digital Logic Method
-      </p>
-    </article>
-
-    <!-- Project 02 -->
-    <article class="project-card">
-      <div class="project-image">
-        <img src="images/project-rain-shield.jpg"
-             alt="Automatic rain detector and cloth protection system">
-      </div>
-
-      <h3>02. Smart Rain Shield for Laundry</h3>
-      <p class="project-subtitle">
-        Arduino-Based Automated Rain Protection System
-      </p>
-
-      <p>
-        Developed an automated laundry protection prototype
-        using Arduino Uno to reduce manual intervention and
-        protect clothes from unexpected weather conditions
-        through an automatic rain-cover mechanism.
-      </p>
-
-      <p class="project-tools">
-        <strong>Tools:</strong> Arduino Uno, Embedded Electronics,
-        Prototyping
-      </p>
-    </article>
-
-    <!-- Project 03 -->
-    <article class="project-card">
-      <div class="project-image">
-        <img src="images/project-mobile-charger.jpg"
-             alt="Transformer based mobile phone charger circuit">
-      </div>
-
-      <h3>03. Mobile Phone Charger</h3>
-      <p class="project-subtitle">
-        Transformer-Based Electrical Charging System
-      </p>
-
-      <p>
-        Built a basic mobile phone charger using transformers
-        and electronic circuits as part of the Electrical
-        Engineering Laboratory course, gaining practical
-        experience in fundamental electrical circuit applications.
-      </p>
-
-      <p class="project-tools">
-        <strong>Tools:</strong> Transformer, Basic Electrical Circuits
-      </p>
-    </article>
-
-  </div>
-</section>
-
-    
-    
-   
+    </section>
 
     <section class="content-section" id="hobbies">
       <h2 class="section-heading">Hobbies</h2>
